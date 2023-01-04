@@ -47,3 +47,21 @@ And here's an example of an infinite loop:
 
     .label loop
         JMP #loop
+
+## `.ebr`
+This directive, short for "End Branch", tells the assembler that
+you've closed a `BNE` branch and it will automatically set the
+instructions second argument to the number of instructions between
+the `BNE` and the `.ebf`. This helps reduce incorrect branch-length
+bugs which occur when you add/remove instructions in a branch and
+forget to update the accompanying `BNE` instruction.
+
+Example:
+
+    BNE    #$F
+      LDA  #1
+      STA  var  _0page
+    .ebr
+
+In this example, the assembler will wait until it sees the `.ebr` and
+then retroactively set the `BNE`'s second argument to `2`.
