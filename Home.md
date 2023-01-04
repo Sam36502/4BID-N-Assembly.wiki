@@ -5,8 +5,8 @@ various features. The syntax and some features are loosely
 based on some 6502 assemblers.
 
 ## Index
- - [[Getting Started]]
  - [[Command-Line Arguments]]
  - [[Assembly Instructions]]
  - [[Number/Address Types]]
  - [[Dot Directives]]
+ - [[Output Binary]]
